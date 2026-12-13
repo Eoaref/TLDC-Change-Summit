@@ -1,4 +1,4 @@
-<!doctype html>
+ <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -170,6 +170,24 @@
   footer a:hover { color: var(--on-navy); }
   .contact { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0 0 28px; padding: 0; list-style: none; }
   .fine { font-size: 13.5px; line-height: 1.55; border-top: 1px solid #34507A; padding-top: 20px; margin: 0 0 8px; }
+
+  /* Resistance matrix */
+  .mx-wrap { overflow-x: auto; }
+  table.mx { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.45; background: var(--card); }
+  table.mx th { text-align: left; color: #fff; background: var(--ink); padding: 10px 12px; font-size: 14px; }
+  table.mx th.s { background: var(--slate); } table.mx th.u { background: var(--brown); }
+  table.mx td { padding: 10px 12px; border: 1px solid var(--line); vertical-align: top; color: var(--ink-soft); }
+  table.mx td:first-child { background: var(--tan-pale); font-weight: 700; color: var(--ink); min-width: 140px; }
+  table.mx td.p, table.mx td.s, table.mx td.u { background: var(--blue-pale); color: var(--ink); }
+  table.mx .said { display: block; font-weight: 400; font-style: italic; color: var(--brown); font-family: var(--serif); }
+  .dia { color: var(--tan); }
+  @media (max-width: 760px) {
+    table.mx, table.mx tbody, table.mx tr, table.mx td { display: block; width: 100%; }
+    table.mx thead { display: none; }
+    table.mx tr { margin-bottom: 14px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+    table.mx td { border: 0; border-top: 1px solid var(--line); }
+    table.mx td[data-l]::before { content: attr(data-l); display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brown); }
+  }
 </style>
 </head>
 <body>
@@ -188,7 +206,7 @@
   <ul>
     <li><a href="#roadmap">Roadmap</a></li>
     <li><a href="#download">Download</a></li>
-    <li><a href="#signal">Resistance is a signal</a></li>
+    <li><a href="#signal">Diagnose resistance</a></li>
     <li><a href="#plan">Plan</a></li>
     <li><a href="#structure">Structure</a></li>
     <li><a href="#sustain">Sustain</a></li>
@@ -260,20 +278,23 @@
   </section>
 
   <section id="signal">
-    <div class="section-head"><span class="num">01</span><h2>Resistance is a signal</h2></div>
-    <p class="lead">Research across professions and countries (legal professionals, nurses, manufacturing employees, and public-sector workers) finds that what looks like resistance is mostly fear, discomfort, and change fatigue, not hostility. Each one points to something the rollout is missing.</p>
-    <table class="t">
-      <thead><tr><th>What we see</th><th>What it signals is missing</th></tr></thead>
+    <div class="section-head"><span class="num">01</span><h2>See it, root-cause it, design for it</h2></div>
+    <p class="lead">Resistance is a signal. Research across professions and countries finds that what looks like resistance is mostly fear, discomfort, and change fatigue, not hostility. Name the type you see, find what is missing, then design the response across Plan, Structure, and Sustain.</p>
+    <div class="mx-wrap">
+    <table class="mx">
+      <thead><tr><th>Resistance type</th><th>How it shows up</th><th>Root cause: what is missing</th><th class="p">1 · Plan</th><th class="s">2 · Structure</th><th class="u">3 · Sustain</th></tr></thead>
       <tbody>
-        <tr><td>Fear for one's job</td><td>A clear purpose and an honest conversation about roles</td></tr>
-        <tr><td>Discomfort with the tools</td><td>Real AI literacy, built from people's own work</td></tr>
-        <tr><td>Change fatigue</td><td>A pace people can sustain</td></tr>
-        <tr><td>Confusion about the rules</td><td>One clear stance for each use of AI</td></tr>
-        <tr><td>Ethical concern</td><td>A visible check on whether this use of AI is acceptable</td></tr>
-        <tr><td>Using unapproved tools</td><td>Approved tools and governance that work</td></tr>
+        <tr><td>Skill<span class="said">&quot;I don&#x27;t know how.&quot;</span></td><td data-l="How it shows up">Shallow or rare use; quiet workarounds</td><td data-l="Root cause">No role-specific literacy; people can&#x27;t see where AI fits their work</td><td class="p" data-l="Plan">Map tasks where AI helps, role by role</td><td class="s" data-l="Structure">Level 1 literacy built from real tasks</td><td class="u" data-l="Sustain">Count real tasks done well, not logins</td></tr>
+        <tr><td>Fear <span class="dia" title="The ethics check answers part of this">◆</span><span class="said">&quot;Will this replace me?&quot;</span></td><td data-l="How it shows up">Hiding knowledge; quiet non-use; sabotage</td><td data-l="Root cause">Urgency framed as a threat; no honest talk about roles</td><td class="p" data-l="Plan">Purpose, not fear; task map shows who is most exposed</td><td class="s" data-l="Structure">Honest role conversations; upskill or reskill path</td><td class="u" data-l="Sustain">Support the most exposed first; managers model use</td></tr>
+        <tr><td>Confusion<span class="said">&quot;Am I allowed?&quot;</span></td><td data-l="How it shows up">Opting out to be safe; inconsistent use across teams</td><td data-l="Root cause">No clear policy or stance for each use</td><td class="p" data-l="Plan">Decide a stance for each use before launch</td><td class="s" data-l="Structure">One stance: required, optional, or specialist-only</td><td class="u" data-l="Sustain">Revisit stances as tools change</td></tr>
+        <tr><td>Quality <span class="dia" title="The ethics check answers part of this">◆</span><span class="said">&quot;Can I trust the output?&quot;</span></td><td data-l="How it shows up">Rechecking everything, or trusting too much</td><td data-l="Root cause">No guardrails; no skill in checking AI&#x27;s work</td><td class="p" data-l="Plan">Ethics check before launch; define acceptable use</td><td class="s" data-l="Structure">Guardrails; teach people to check AI&#x27;s work</td><td class="u" data-l="Sustain">Measure judgment: what people delegate, check, decide</td></tr>
+        <tr><td>Access <span class="dia" title="The ethics check answers part of this">◆</span><span class="said">&quot;I don&#x27;t have the right tools.&quot;</span></td><td data-l="How it shows up">Unapproved tools; company data in public tools</td><td data-l="Root cause">Approved tools don&#x27;t meet real needs</td><td class="p" data-l="Plan">Choose tools from the workflow study</td><td class="s" data-l="Structure">Approved tools that fit real work; clear data rules</td><td class="u" data-l="Sustain">Treat shadow AI as a signal; re-check data use</td></tr>
+        <tr><td>Fatigue<span class="said">&quot;Not another change.&quot;</span></td><td data-l="How it shows up">Disengagement; lower performance</td><td data-l="Root cause">Too much change at once; no time to learn</td><td class="p" data-l="Plan">Sequence: start with one workflow that solves a visible problem</td><td class="s" data-l="Structure">Protect time to learn; adjust workloads</td><td class="u" data-l="Sustain">A human pace; supportive managers</td></tr>
+        <tr><td>Ethical concern <span class="dia" title="The ethics check answers part of this">◆</span><span class="said">&quot;Is this right?&quot;</span></td><td data-l="How it shows up">Objections or refusal on principle</td><td data-l="Root cause">No visible check on whether this use is acceptable</td><td class="p" data-l="Plan">Beyond Algorithms check before announcement; skeptics in the coalition</td><td class="s" data-l="Structure">Equal path for those who opt out; share the assessment</td><td class="u" data-l="Sustain">Re-check as tools change; responsible use as the norm</td></tr>
       </tbody>
     </table>
-    <div class="callout"><strong>Two findings worth remembering.</strong> People can accept a change and still reject how it is led (Bourgoin et al., 2025). And when workers have a say in how generative AI is used, effective use and better job quality are more likely (Kochan et al., 2024). Listening isn't soft. It works.</div>
+    </div>
+    <div class="callout"><strong>How to diagnose:</strong> listen to what people say, ask "what is missing?", and name the barrier before choosing the fix. Most teams show more than one type. <span class="dia">◆</span> marks resistance that the <a href="#plan">ethics check</a> answers in part: fear, quality doubts, shadow AI, and ethical objections are all questions of trust. Two more findings: people can accept a change and still reject how it is led (Bourgoin et al., 2025), and worker input makes effective AI use more likely (Kochan et al., 2024).</div>
   </section>
 
   <section id="plan">
@@ -295,7 +316,7 @@
     </div>
 
     <h3 class="sub-h">The ethics check before launch: Beyond Algorithms</h3>
-    <p class="note">Before a rollout is announced, ask a plain question: is this use of AI acceptable here? My framework does it in four stages (form and train the team, scope and plan, assess and analyze, decide and mitigate), using the EU's seven pillars of trustworthy AI organized into five themes that match how organizations work. Each use is scored, then decided:</p>
+    <p class="note">Before a rollout is announced, ask a plain question: is this use of AI acceptable here? Beyond Algorithms, the framework Bassem Hassan and I developed, does it in four stages (form and train the team, scope and plan, assess and analyze, decide and mitigate), using the EU's seven pillars of trustworthy AI organized into five themes that match how organizations work. Each use is scored, then decided:</p>
     <div class="rule">
       <div class="go-on"><b>Above 85%</b><span>Proceed</span></div>
       <div class="mit"><b>65% to 85%</b><span>Proceed with a mitigation plan</span></div>
@@ -387,7 +408,7 @@
     <p class="lead">The roadmap draws on frameworks I built and tested in education and industry since generative AI went public.</p>
     <div class="grid two">
       <article class="card">
-        <span class="tag brown">Preprint · Qeios, 2024</span>
+        <span class="tag brown">Preprint · Qeios, 2024 · with Bassem Hassan</span>
         <h3>Beyond Algorithms: A Framework for Ethical Assessment of AI Applications in Industry</h3>
         <p>A staged, team-based process and scoring tool for deciding whether an AI application should proceed, proceed with mitigation, or stop. Built on the EU's seven pillars of trustworthy AI and organized into five organizational themes.</p>
         <a class="go" href="https://doi.org/10.32388/3RHK4F">Read on Qeios</a>
@@ -429,8 +450,8 @@
     <h3 class="sub-h">References</h3>
     <ol class="refs">
       <li>Appelbaum, S. H., Habashy, S., Malo, J., &amp; Shafiq, H. (2012). Back to the future: Revisiting Kotter's 1996 change model. <em>Journal of Management Development, 31</em>(8), 764–782. <a href="https://doi.org/10.1108/02621711211253231">https://doi.org/10.1108/02621711211253231</a></li>
-      <li>Aref, E. (2024). Beyond algorithms: A framework for ethical assessment of AI applications in industry. <em>Qeios</em>. <a href="https://doi.org/10.32388/3RHK4F">https://doi.org/10.32388/3RHK4F</a></li>
       <li>Aref, E. (2024). Team dynamics and conflict resolution: Integrating GenAI in project-based learning. <em>ASEE Annual Conference &amp; Exposition</em>. <a href="https://doi.org/10.18260/1-2--48074">https://doi.org/10.18260/1-2--48074</a></li>
+      <li>Aref, E., &amp; Hassan, B. (2024). Beyond algorithms: A framework for ethical assessment of AI applications in industry. <em>Qeios</em>. <a href="https://doi.org/10.32388/3RHK4F">https://doi.org/10.32388/3RHK4F</a></li>
       <li>Bataineh, M. (2026). AI-driven HRM digitization, compassionate leadership, and change fatigue: The mediating role of digital well-being. <em>Administrative Sciences, 16</em>(12), 609. <a href="https://doi.org/10.3390/admsci16120609">https://doi.org/10.3390/admsci16120609</a></li>
       <li>Bourgoin, A., Laszczuk, A., &amp; Langley, A. (2025). How change recipients become rivals: Legitimacy dynamics and "cooptive rejection" in organizational change. <em>Journal of Management Studies, 63</em>(6), 3317–3350. <a href="https://doi.org/10.1111/joms.13269">https://doi.org/10.1111/joms.13269</a></li>
       <li>Choi, S., Kang, H., Kim, N., &amp; Kim, J. (2025). How does artificial intelligence improve human decision-making? Evidence from the AI-powered Go program. <em>Strategic Management Journal, 46</em>(6), 1523–1554. <a href="https://doi.org/10.1002/smj.3694">https://doi.org/10.1002/smj.3694</a></li>
@@ -468,7 +489,7 @@
       <li><a href="https://enasaref.substack.com/">Substack</a></li>
     </ul>
     <p class="fine">Privacy: this page counts visits and downloads with <a href="https://www.goatcounter.com/">GoatCounter</a>, which uses no cookies and collects no personal information.</p>
-    <p class="fine" style="border-top:0;padding-top:0">AI disclosure: I planned and structured this page; Claude (Anthropic) helped organize the content and write the code, and I reviewed every section. All frameworks and examples are my own work. © 2026 Enas Aref. Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</p>
+    <p class="fine" style="border-top:0;padding-top:0">AI disclosure: I planned and structured this page; Claude (Anthropic) helped organize the content and write the code, and I reviewed every section. All frameworks and examples are my own work; Beyond Algorithms is co-authored with Bassem Hassan. © 2026 Enas Aref. Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</p>
   </div>
 </footer>
 
@@ -476,3 +497,5 @@
 <script data-goatcounter="https://YOUR-CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
+
+ 
