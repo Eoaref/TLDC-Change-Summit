@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Resistance to Flow | Session Resources | Enas Aref</title>
+<meta name="description" content="Resources from Enas Aref's TLDC Change Summit 2026 session: a human-centered roadmap for AI rollouts, with the one-page roadmap, a barrier diagnostic, and the research behind it.">
+<meta property="og:title" content="From Resistance to Flow: Session Resources">
+<meta property="og:description" content="A human-centered roadmap for AI rollouts: Plan, Structure, Sustain. One-page roadmap, barrier diagnostic, and sources from the TLDC Change Summit 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Colors from the session deck */
+    --ink: #1F3A5F;        /* navy */
+    --ink-soft: #46526A;
+    --muted: #6A7280;
+    --slate: #4F6F95;      /* slate blue */
+    --brown: #7A4A2A;
+    --tan: #B08660;
+    --tan-pale: #F3EBE2;
+    --blue-pale: #E6EDF5;
+    --paper: #FBF9F6;
+    --card: #FFFFFF;
+    --line: #E2D9CD;
+    --on-navy: #F7F4EE;
+    --on-navy-soft: #C3CCDA;
+    --serif: "Source Serif 4", "Times New Roman", Georgia, serif;
+    --sans: Inter, "Segoe UI", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--sans); font-size: 17px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--slate); text-underline-offset: 3px; }
+  a:hover { color: var(--brown); }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  header.hero { background: var(--ink); color: var(--on-navy); padding: 56px 0 48px; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #E2C3A2; margin: 0 0 16px; }
+  .hero h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(36px, 7vw, 62px); line-height: 1.05; margin: 0 0 14px; }
+  .hero .sub { font-size: clamp(18px, 2.6vw, 22px); color: var(--on-navy-soft); margin: 0 0 26px; max-width: 48ch; }
+  .byline { font-size: 15px; color: var(--on-navy-soft); margin: 0; }
+  .byline strong { color: var(--on-navy); }
+  .hero .cta { display: inline-block; margin-top: 24px; background: #E2C3A2; color: var(--ink); font-weight: 700; text-decoration: none; padding: 10px 18px; border-radius: 999px; }
+  .hero .cta:hover { background: var(--on-navy); color: var(--ink); }
+
+  /* Jump nav */
+  nav.jump { position: sticky; top: 0; z-index: 10; background: rgba(251, 249, 246, 0.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  nav.jump ul { list-style: none; margin: 0 auto; padding: 10px 20px; max-width: 1000px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  nav.jump ul::-webkit-scrollbar { display: none; }
+  nav.jump a { display: block; white-space: nowrap; text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); }
+  nav.jump a:hover { border-color: var(--brown); color: var(--brown); }
+
+  section { padding: 48px 0 8px; scroll-margin-top: 56px; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px; }
+  .num { font-family: var(--serif); font-weight: 600; font-size: 20px; color: var(--brown); }
+  h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(28px, 4.5vw, 38px); line-height: 1.15; margin: 0; }
+  .lead { color: var(--ink-soft); margin: 0 0 24px; max-width: 66ch; }
+  h3 { font-size: 18px; font-weight: 700; margin: 0 0 6px; line-height: 1.3; }
+  .sub-h { margin: 32px 0 12px; }
+  p.note { color: var(--ink-soft); margin: 0 0 14px; }
+
+  /* Roadmap */
+  .roadmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .rstop { background: var(--tan-pale); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+  .rstop .head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; color: #fff; }
+  .rstop.plan .head { background: var(--ink); }
+  .rstop.structure .head { background: var(--slate); }
+  .rstop.sustain .head { background: var(--brown); }
+  .rstop .n { width: 34px; height: 34px; border-radius: 50%; background: #fff; color: var(--ink); font-weight: 700; display: grid; place-items: center; flex: none; font-family: var(--serif); }
+  .rstop h3 { font-family: var(--serif); font-size: 24px; margin: 0; line-height: 1.1; }
+  .rstop .kotter { display: block; font-size: 13.5px; font-style: italic; opacity: 0.9; }
+  .rstop .body { padding: 16px 20px 18px; display: flex; flex-direction: column; flex: 1; }
+  .rstop ul { margin: 0 0 14px; padding-left: 18px; color: var(--ink-soft); font-size: 15.5px; }
+  .rstop ul li { margin-bottom: 6px; }
+  .rstop .ask { margin: auto 0 0; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 15px; font-style: italic; }
+  .rstop .ask b { font-style: normal; color: var(--brown); }
+  .checks { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin: 14px 0 0; font-size: 15px; color: var(--brown); }
+  .checks span::before { content: "\25C6  "; color: var(--tan); }
+  .loopback { text-align: center; color: var(--brown); font-style: italic; margin: 10px 0 14px; font-size: 16px; }
+  .band { border: 1.5px solid var(--tan); border-radius: 12px; padding: 12px 18px; text-align: center; font-size: 15.5px; background: var(--card); }
+  .band b { color: var(--brown); }
+  @media (max-width: 760px) { .roadmap { grid-template-columns: 1fr; } .checks { flex-direction: column; } }
+
+  /* Download box */
+  .download { background: var(--ink); color: var(--on-navy); border-radius: 16px; padding: 26px 28px; margin-top: 24px; display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; }
+  .download h3 { font-family: var(--serif); font-size: 24px; margin: 0 0 4px; }
+  .download p { margin: 0; color: var(--on-navy-soft); font-size: 15.5px; }
+  .download .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 700; font-size: 15px; padding: 10px 18px; border-radius: 999px; background: #E2C3A2; color: var(--ink); }
+  .btn.ghost { background: transparent; color: var(--on-navy); border: 1.5px solid var(--on-navy-soft); }
+  .btn:hover { background: var(--on-navy); color: var(--ink); }
+  @media (max-width: 760px) { .download { grid-template-columns: 1fr; } }
+
+  /* Tables */
+  table.t { width: 100%; border-collapse: separate; border-spacing: 0 8px; font-size: 15.5px; }
+  table.t th { text-align: left; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brown); padding: 0 14px; }
+  table.t td { background: var(--card); padding: 12px 14px; vertical-align: top; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  table.t td:first-child { border-left: 1px solid var(--line); border-radius: 10px 0 0 10px; font-weight: 700; }
+  table.t td:last-child { border-right: 1px solid var(--line); border-radius: 0 10px 10px 0; color: var(--ink-soft); }
+  table.t td.say { font-style: italic; font-family: var(--serif); font-size: 17px; }
+  @media (max-width: 640px) {
+    table.t, table.t tbody, table.t tr, table.t td { display: block; width: 100%; }
+    table.t thead { display: none; }
+    table.t tr { margin-bottom: 10px; }
+    table.t td { border: 1px solid var(--line) !important; border-radius: 0 !important; }
+    table.t td:first-child { border-radius: 10px 10px 0 0 !important; }
+    table.t td:last-child { border-radius: 0 0 10px 10px !important; }
+  }
+
+  /* Cards */
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  .grid.three { grid-template-columns: repeat(3, 1fr); }
+  .grid.two { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 760px) { .grid.two { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .grid.three { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+  .card p { margin: 0; color: var(--ink-soft); font-size: 15.5px; }
+  .card.tint { background: var(--tan-pale); border-color: transparent; }
+  .card.blue { background: var(--blue-pale); border-color: transparent; }
+  .tag { align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); background: var(--blue-pale); padding: 3px 10px; border-radius: 999px; }
+  .tag.brown { color: var(--brown); background: var(--tan-pale); }
+  .card .go { margin-top: auto; padding-top: 8px; font-weight: 600; font-size: 15px; text-decoration: none; }
+  .card .go::after { content: " \2192"; }
+  .card .eg { font-size: 14.5px; color: var(--muted); font-style: italic; }
+
+  /* Decision rule */
+  .rule { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0 0; }
+  .rule div { border-radius: 12px; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); }
+  .rule b { display: block; font-family: var(--serif); font-size: 22px; }
+  .rule span { font-size: 15px; color: var(--ink-soft); }
+  .rule .go-on b { color: #2E6B45; } .rule .mit b { color: var(--brown); } .rule .stop b { color: #9A2F22; }
+  @media (max-width: 640px) { .rule { grid-template-columns: 1fr; } }
+
+  /* Literacy path */
+  .steps { display: grid; gap: 10px; grid-template-columns: repeat(5, 1fr); margin: 4px 0 14px; padding: 0; list-style: none; }
+  .steps li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .steps li.hl { background: var(--slate); border-color: var(--slate); color: #fff; }
+  .steps b { display: block; font-size: 16px; }
+  .steps span { font-size: 14px; color: var(--ink-soft); line-height: 1.4; display: block; margin-top: 4px; }
+  .steps li.hl span { color: #E6EDF5; }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+
+  /* Slides and figures */
+  figure.slide { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  figure.slide img { display: block; width: 100%; height: auto; }
+  figure.slide figcaption { padding: 12px 16px; font-size: 14.5px; color: var(--ink-soft); border-top: 1px solid var(--line); }
+  .slides { display: grid; gap: 18px; grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 760px) { .slides { grid-template-columns: 1fr; } }
+
+  .callout { background: var(--tan-pale); border-radius: 14px; padding: 20px 22px; margin-top: 16px; font-size: 15.5px; color: var(--ink-soft); }
+  .callout strong { color: var(--ink); }
+
+  ul.links { margin: 0; padding-left: 20px; }
+  ul.links li { margin-bottom: 10px; }
+  ul.links .src { color: var(--muted); font-size: 14.5px; }
+  ol.refs { margin: 0; padding-left: 0; list-style: none; font-size: 15px; color: var(--ink-soft); }
+  ol.refs li { margin-bottom: 10px; padding-left: 28px; text-indent: -28px; }
+
+  footer { margin-top: 56px; background: var(--ink); color: var(--on-navy-soft); padding: 40px 0; font-size: 15px; }
+  footer h2 { color: var(--on-navy); font-size: 28px; margin-bottom: 10px; }
+  footer p { margin: 0 0 18px; max-width: 66ch; }
+  footer a { color: #E2C3A2; }
+  footer a:hover { color: var(--on-navy); }
+  .contact { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0 0 28px; padding: 0; list-style: none; }
+  .fine { font-size: 13.5px; line-height: 1.55; border-top: 1px solid #34507A; padding-top: 20px; margin: 0 0 8px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">TLDC Change Summit · December 2026</p>
+    <h1>From Resistance to Flow</h1>
+    <p class="sub">A human-centered roadmap for AI rollouts: Plan, Structure, Sustain. Session resources, the one-page roadmap, and the research behind it.</p>
+    <p class="byline"><strong>Enas Aref, MPM, AEP</strong> · Assistant Teaching Professor, Bowling Green State University</p>
+    <a class="cta" href="#download">Get the one-page roadmap</a>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Sections">
+  <ul>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#download">Download</a></li>
+    <li><a href="#signal">Resistance is a signal</a></li>
+    <li><a href="#plan">Plan</a></li>
+    <li><a href="#structure">Structure</a></li>
+    <li><a href="#sustain">Sustain</a></li>
+    <li><a href="#slides">Key slides</a></li>
+    <li><a href="#work">My work</a></li>
+    <li><a href="#sources">Sources</a></li>
+    <li><a href="#connect">Connect</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+  <section id="roadmap">
+    <div class="section-head"><h2>The roadmap at a glance</h2></div>
+    <p class="lead">Inspired by Kotter's eight steps for leading change, repurposed for AI rollouts. Three movements, two ethics checks, and a loop instead of a finish line.</p>
+    <div class="roadmap">
+      <div class="rstop plan">
+        <div class="head"><span class="n">1</span><div><h3>Plan</h3><span class="kotter">Kotter steps 1–3</span></div></div>
+        <div class="body">
+          <ul>
+            <li>Start from strategic goals; turn them into role-level goals</li>
+            <li>Study real workflows to see where AI helps, and where it doesn't</li>
+            <li>Give people a purpose, not a fear</li>
+            <li>Build a cross-functional coalition that includes respected skeptics</li>
+          </ul>
+          <p class="ask"><b>Ask:</b> Which real problem will AI solve for this team?</p>
+        </div>
+      </div>
+      <div class="rstop structure">
+        <div class="head"><span class="n">2</span><div><h3>Structure</h3><span class="kotter">Kotter steps 4–5</span></div></div>
+        <div class="body">
+          <ul>
+            <li>Name one clear stance for each use of AI</li>
+            <li>Build training from real workflows</li>
+            <li>Literacy for everyone; use left optional, with an equal path for those who opt out</li>
+            <li>Remove barriers: skill, fear, confusion, quality, access</li>
+          </ul>
+          <p class="ask"><b>Ask:</b> What is stopping people, and what removes it?</p>
+        </div>
+      </div>
+      <div class="rstop sustain">
+        <div class="head"><span class="n">3</span><div><h3>Sustain</h3><span class="kotter">Kotter steps 6–8</span></div></div>
+        <div class="body">
+          <ul>
+            <li>Count wins in skill and judgment, not logins</li>
+            <li>Move at a human pace</li>
+            <li>Equip managers to work with AI themselves</li>
+            <li>Make responsible use the norm</li>
+          </ul>
+          <p class="ask"><b>Ask:</b> How will we know habits have changed?</p>
+        </div>
+      </div>
+    </div>
+    <div class="checks"><span>Ethics check before launch (between Plan and Structure)</span><span>Ethics re-check as tools and uses change</span></div>
+    <p class="loopback">↻ Reassess, then revise the plan</p>
+    <p class="band"><b>Principles:</b> Resistance is a signal · Everyone learns, nobody is forced · Ethics before announcement · A human pace · A loop, not a line</p>
+
+    <div class="download" id="download">
+      <div>
+        <h3>Take the one-page roadmap with you</h3>
+        <p>The roadmap, the questions to ask at each movement, and the ethics decision rule on a single page. Print it, or edit it for your own rollout.</p>
+      </div>
+      <div class="btns">
+        <!-- ROADMAP FILES: upload the final files to the repo root with these exact names, or change the href values. -->
+        <a class="btn" href="From_Resistance_to_Flow_Roadmap_Enas_Aref.pdf" download data-goatcounter-click="download-roadmap-pdf" data-goatcounter-title="Roadmap PDF download">Download PDF</a>
+        <a class="btn ghost" href="From_Resistance_to_Flow_Roadmap_Enas_Aref.pptx" download data-goatcounter-click="download-roadmap-pptx" data-goatcounter-title="Roadmap PowerPoint download">Editable PowerPoint</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="signal">
+    <div class="section-head"><span class="num">01</span><h2>Resistance is a signal</h2></div>
+    <p class="lead">Research across professions and countries (legal professionals, nurses, manufacturing employees, and public-sector workers) finds that what looks like resistance is mostly fear, discomfort, and change fatigue, not hostility. Each one points to something the rollout is missing.</p>
+    <table class="t">
+      <thead><tr><th>What we see</th><th>What it signals is missing</th></tr></thead>
+      <tbody>
+        <tr><td>Fear for one's job</td><td>A clear purpose and an honest conversation about roles</td></tr>
+        <tr><td>Discomfort with the tools</td><td>Real AI literacy, built from people's own work</td></tr>
+        <tr><td>Change fatigue</td><td>A pace people can sustain</td></tr>
+        <tr><td>Confusion about the rules</td><td>One clear stance for each use of AI</td></tr>
+        <tr><td>Ethical concern</td><td>A visible check on whether this use of AI is acceptable</td></tr>
+        <tr><td>Using unapproved tools</td><td>Approved tools and governance that work</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><strong>Two findings worth remembering.</strong> People can accept a change and still reject how it is led (Bourgoin et al., 2025). And when workers have a say in how generative AI is used, effective use and better job quality are more likely (Kochan et al., 2024). Listening isn't soft. It works.</div>
+  </section>
+
+  <section id="plan">
+    <div class="section-head"><span class="num">02</span><h2>Plan</h2></div>
+    <p class="lead">Start where L&amp;D already has strength: analysis. Not "where can we use AI?" but "what is the organization trying to achieve, and what does that mean for each role?" Then study the workflow, task by task.</p>
+    <div class="grid">
+      <div class="card tint">
+        <h3>People don't use what they can't place</h3>
+        <p>Most Agile practitioners who use AI spend 10% or less of their work time with it, mainly because they don't know where it fits in their work (Scrum.org, 2026).</p>
+      </div>
+      <div class="card tint">
+        <h3>Impact depends on the task, not the title</h3>
+        <p>In experiments, people whose tasks were easy to automate thrived less (Nguyen et al., 2026). A task map shows whose work changes most, and who needs support first.</p>
+      </div>
+      <div class="card blue">
+        <h3>A purpose, not a fear</h3>
+        <p>Frame AI around the problems it solves for people. Fear makes people guard what they know (Iram et al., 2025). Invite respected skeptics into the coalition: their concerns are early warnings.</p>
+      </div>
+    </div>
+
+    <h3 class="sub-h">The ethics check before launch: Beyond Algorithms</h3>
+    <p class="note">Before a rollout is announced, ask a plain question: is this use of AI acceptable here? My framework does it in four stages (form and train the team, scope and plan, assess and analyze, decide and mitigate), using the EU's seven pillars of trustworthy AI organized into five themes that match how organizations work. Each use is scored, then decided:</p>
+    <div class="rule">
+      <div class="go-on"><b>Above 85%</b><span>Proceed</span></div>
+      <div class="mit"><b>65% to 85%</b><span>Proceed with a mitigation plan</span></div>
+      <div class="stop"><b>Below 65%</b><span>Stop and fix</span></div>
+    </div>
+    <p class="note" style="margin-top:14px">Where L&amp;D fits: basic AI training for every employee, and specialized training for the assessment team. <a href="https://doi.org/10.32388/3RHK4F">Read Beyond Algorithms</a>.</p>
+  </section>
+
+  <section id="structure">
+    <div class="section-head"><span class="num">03</span><h2>Structure</h2></div>
+    <p class="lead">Most confusion in AI rollouts isn't resistance. It's people not knowing the rules. Name one clear stance for each use of AI, and make literacy universal while leaving use optional.</p>
+    <div class="grid three">
+      <div class="card"><span class="tag">Required</span><p>AI is part of the job for everyone doing this work.</p><p class="eg">Example: AI-assisted reporting in a finance team</p></div>
+      <div class="card"><span class="tag">Optional, with literacy support</span><p>AI is available; everyone gets training either way.</p><p class="eg">Example: drafting and research tools for most knowledge workers</p></div>
+      <div class="card"><span class="tag">Specialist-only</span><p>Only trained roles use AI for this work.</p><p class="eg">Example: AI quality inspection run by engineers</p></div>
+    </div>
+
+    <h3 class="sub-h">Everyone learns, nobody is forced</h3>
+    <div class="grid">
+      <div class="card blue"><h3>Level 1 · AI literacy for everyone</h3><p>What AI can and can't do, what is safe to share, what it means for my role, and how to check its work.</p></div>
+      <div class="card tint"><h3>Level 2 · Specialized training</h3><p>For the people who assess and govern AI use: scope, data, the assessment itself, and how to report and decide.</p></div>
+    </div>
+    <p class="note" style="margin-top:18px">A literacy path, from my Foundational Framework for GenAI Literacy and Deployment. Adoption is the last step, not the first.</p>
+    <ol class="steps">
+      <li><b>Access</b><span>Check tool availability, equity, and the literacy baseline</span></li>
+      <li><b>Learn</b><span>Principles, policies, ethics, and information security</span></li>
+      <li><b>Explore &amp; Apply</b><span>Set a goal, write prompts, iterate on a real task</span></li>
+      <li><b>Reflect</b><span>Judge the output against criteria and guidelines</span></li>
+      <li class="hl"><b>Adopt</b><span>Integrate the output and report how AI was used</span></li>
+    </ol>
+
+    <h3 class="sub-h">Diagnose the barrier, then remove it</h3>
+    <table class="t">
+      <thead><tr><th>Barrier</th><th>What people say</th><th>What removes it</th></tr></thead>
+      <tbody>
+        <tr><td>Skill</td><td class="say">"I don't know how."</td><td>Role-specific literacy built from real tasks</td></tr>
+        <tr><td>Fear</td><td class="say">"Will this replace me?"</td><td>Honest talk about roles; AI framed around people's judgment</td></tr>
+        <tr><td>Confusion</td><td class="say">"Am I allowed?"</td><td>One clear policy and stance for each use</td></tr>
+        <tr><td>Quality</td><td class="say">"Can I trust the output?"</td><td>Guardrails, and teaching people to check AI's work</td></tr>
+        <tr><td>Access</td><td class="say">"I don't have the right tools."</td><td>Approved tools that meet real needs</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><strong>Upskill or reskill? Let the task map decide.</strong> Upskill when AI changes part of a role; reskill when many of a role's tasks are easy to automate. Support the most exposed first. Either way, literacy comes first.</div>
+  </section>
+
+  <section id="sustain">
+    <div class="section-head"><span class="num">04</span><h2>Sustain</h2></div>
+    <p class="lead">Count skill and judgment, not logins. Move at a human pace. And equip managers to work with AI themselves. L&amp;D designs the measures; managers use them.</p>
+    <table class="t">
+      <thead><tr><th>Instead of…</th><th>Measure…</th></tr></thead>
+      <tbody>
+        <tr><td>Logins and licenses</td><td>How many real tasks people use AI for, and how well</td></tr>
+        <tr><td>Course completions</td><td>Behavior change on the job (Kirkpatrick Level 3)</td></tr>
+        <tr><td>Satisfaction scores</td><td>Quality of judgment: what people delegate, check, and decide</td></tr>
+      </tbody>
+    </table>
+    <div class="grid" style="margin-top:16px">
+      <div class="card tint"><h3>A human pace</h3><p>Pressure to transform is linked to change fatigue, and fatigue to lower performance (Saleh, 2026). Supportive leadership is linked to digital well-being and less fatigue (Bataineh, 2026).</p></div>
+      <div class="card blue"><h3>Managers who work with AI</h3><p>Employees with AI-supportive managers were more likely to report improved culture: 31% versus 21% (Gallup, 2026). Leaders who collaborate with AI strengthened team reflection and confidence (Liu et al., 2026).</p></div>
+    </div>
+  </section>
+
+  <section id="slides">
+    <div class="section-head"><span class="num">05</span><h2>Key slides from the session</h2></div>
+    <p class="lead">A few slides to revisit or share with your team.</p>
+    <!-- SLIDES: replace or add images in /images. Keep the alt text descriptive. -->
+    <div class="slides">
+      <figure class="slide">
+        <a href="images/slide-10.png"><img src="images/slide-10.png" alt="Slide: A roadmap from resistance to flow. Three movements, Plan, Structure, and Sustain, mapped to Kotter's steps, with an ethics check before launch and a loop back to Plan." loading="lazy"></a>
+        <figcaption>The roadmap: Plan, Structure, Sustain</figcaption>
+      </figure>
+      <figure class="slide">
+        <a href="images/slide-05.png"><img src="images/slide-05.png" alt="Slide: Resistance is a signal. Six things we see, from fear for one's job to using unapproved tools, each paired with what it signals is missing." loading="lazy"></a>
+        <figcaption>Resistance is a signal</figcaption>
+      </figure>
+      <figure class="slide">
+        <a href="images/slide-14.png"><img src="images/slide-14.png" alt="Slide: Beyond Algorithms assessment tool, with a radar chart of example scores by theme and a summary of how each AI use is scored." loading="lazy"></a>
+        <figcaption>Beyond Algorithms: the assessment tool</figcaption>
+      </figure>
+      <figure class="slide">
+        <a href="images/slide-19.png"><img src="images/slide-19.png" alt="Slide: Count skill and judgment, not logins. Three measures to replace logins, completions, and satisfaction scores." loading="lazy"></a>
+        <figcaption>Count skill and judgment, not logins</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="section-head"><span class="num">06</span><h2>My work behind this session</h2></div>
+    <p class="lead">The roadmap draws on frameworks I built and tested in education and industry since generative AI went public.</p>
+    <div class="grid two">
+      <article class="card">
+        <span class="tag brown">Preprint · Qeios, 2024</span>
+        <h3>Beyond Algorithms: A Framework for Ethical Assessment of AI Applications in Industry</h3>
+        <p>A staged, team-based process and scoring tool for deciding whether an AI application should proceed, proceed with mitigation, or stop. Built on the EU's seven pillars of trustworthy AI and organized into five organizational themes.</p>
+        <a class="go" href="https://doi.org/10.32388/3RHK4F">Read on Qeios</a>
+      </article>
+      <article class="card">
+        <span class="tag">Paper · ASEE 2024</span>
+        <h3>Foundational Framework for GenAI Literacy and Deployment</h3>
+        <p>The Access, Learn, Explore &amp; Apply, Reflect, Adopt path used for Level 1 literacy, plus the 210-point Human-AI Collaboration Rubric for assessing judgment. The literacy framework is cited as a core framework in the Michigan Small Business Development Center's guide on AI for small businesses.</p>
+        <a class="go" href="https://doi.org/10.18260/1-2--48074">Read the paper</a>
+      </article>
+      <article class="card">
+        <span class="tag">Guide</span>
+        <h3>Planned, Structured, Supervised</h3>
+        <p>The classroom roadmap this session grew from. In industry, the first two movements held; the third became Sustain, because supervising performance belongs to managers.</p>
+        <a class="go" href="https://wmich.edu/x/teaching-learning/teaching-resources/student-ai-interaction">Read the guide</a>
+        <a class="go" style="padding-top:0" href="https://eoaref.github.io/greatlakesaiweek2026/">See the classroom version</a>
+      </article>
+      <article class="card">
+        <span class="tag">Portfolio</span>
+        <h3>Human-Centered AI: Frameworks, agents, and publications</h3>
+        <p>The full set of frameworks, custom AI agents, and publications on human-centered and ethical AI.</p>
+        <a class="go" href="https://eoaref.github.io/ai-portfolio/">Open the portfolio</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="sources">
+    <div class="section-head"><span class="num">07</span><h2>Sources cited in the session</h2></div>
+    <p class="lead">Most of the studies are surveys at one point in time: they show associations, not cause and effect. Survey data from WRITER is vendor research.</p>
+
+    <h3 class="sub-h">Survey data (2026)</h3>
+    <ul class="links">
+      <li><a href="https://writer.com/blog/enterprise-ai-adoption-2026/">WRITER &amp; Workplace Intelligence, AI Adoption in the Enterprise</a> <span class="src">· 1,200 executives and 1,200 employees: 29% of employees admit sabotaging their company's AI strategy (44% of Gen Z); 60% of executives plan to lay off employees who won't adopt AI</span></li>
+      <li>Scrum.org, The AI4Agile Practitioners Report 2026 <span class="src">· 289 practitioners: 55% of those who use AI spend 10% or less of their work time with it</span></li>
+      <li>Gallup CHRO Roundtable (2026) <span class="src">· 50% of 102 CHROs are not confident their managers can guide AI use</span></li>
+      <li><a href="https://www.gallup.com/workplace/712976/ai-effect-workplace-culture.aspx">Gallup, AI's Effect on Workplace Culture</a> <span class="src">· employees with AI-supportive managers: 31% vs. 21% report improved culture</span></li>
+    </ul>
+
+    <h3 class="sub-h">References</h3>
+    <ol class="refs">
+      <li>Appelbaum, S. H., Habashy, S., Malo, J., &amp; Shafiq, H. (2012). Back to the future: Revisiting Kotter's 1996 change model. <em>Journal of Management Development, 31</em>(8), 764–782. <a href="https://doi.org/10.1108/02621711211253231">https://doi.org/10.1108/02621711211253231</a></li>
+      <li>Aref, E. (2024). Beyond algorithms: A framework for ethical assessment of AI applications in industry. <em>Qeios</em>. <a href="https://doi.org/10.32388/3RHK4F">https://doi.org/10.32388/3RHK4F</a></li>
+      <li>Aref, E. (2024). Team dynamics and conflict resolution: Integrating GenAI in project-based learning. <em>ASEE Annual Conference &amp; Exposition</em>. <a href="https://doi.org/10.18260/1-2--48074">https://doi.org/10.18260/1-2--48074</a></li>
+      <li>Bataineh, M. (2026). AI-driven HRM digitization, compassionate leadership, and change fatigue: The mediating role of digital well-being. <em>Administrative Sciences, 16</em>(12), 609. <a href="https://doi.org/10.3390/admsci16120609">https://doi.org/10.3390/admsci16120609</a></li>
+      <li>Bourgoin, A., Laszczuk, A., &amp; Langley, A. (2025). How change recipients become rivals: Legitimacy dynamics and "cooptive rejection" in organizational change. <em>Journal of Management Studies, 63</em>(6), 3317–3350. <a href="https://doi.org/10.1111/joms.13269">https://doi.org/10.1111/joms.13269</a></li>
+      <li>Choi, S., Kang, H., Kim, N., &amp; Kim, J. (2025). How does artificial intelligence improve human decision-making? Evidence from the AI-powered Go program. <em>Strategic Management Journal, 46</em>(6), 1523–1554. <a href="https://doi.org/10.1002/smj.3694">https://doi.org/10.1002/smj.3694</a></li>
+      <li>Grant-Coke, M., Powell, D., Lyttle, J., &amp; Hewitt, H. (2015). Establishing a telephone medication order policy and protocol for a small private hospital in Jamaica. <em>West Indian Medical Journal</em>. <a href="https://doi.org/10.7727/wimj.2014.214">https://doi.org/10.7727/wimj.2014.214</a></li>
+      <li>Hughes, M. (2016). Leading changes: Why transformation explanations fail. <em>Leadership, 12</em>(4), 449–469. <a href="https://doi.org/10.1177/1742715015571393">https://doi.org/10.1177/1742715015571393</a></li>
+      <li>Iram, T., Malik, H. A., Batool, S., Bano, A., Ng, B.-K., &amp; Bilal, A. R. (2025). Machines think, but do we? Embracing AI in flat organizations. <em>Information Development, 41</em>(3), 968–983. <a href="https://doi.org/10.1177/02666669241291568">https://doi.org/10.1177/02666669241291568</a></li>
+      <li>Kochan, T. A., Armstrong, B., Shah, J., Castilla, E. J., Likis, B., &amp; Mangelsdorf, M. E. (2024). <em>Bringing worker voice into generative AI</em>. MIT. <a href="https://doi.org/10.21428/e4baedd9.0d255ab6">https://doi.org/10.21428/e4baedd9.0d255ab6</a></li>
+      <li>Kotter, J. P. (1996). <em>Leading change</em>. Harvard Business School Press.</li>
+      <li>Kotter, J. P. (2014). <em>Accelerate: Building strategic agility for a faster-moving world</em>. Harvard Business Review Press.</li>
+      <li>Liu, P., Watts, D. I., Li, X., Wang, X., &amp; Li, A. (2026). AI-augmented leadership. <em>Journal of Organizational Behavior, 47</em>(7), 1228–1254. <a href="https://doi.org/10.1002/job.70070">https://doi.org/10.1002/job.70070</a></li>
+      <li>Miles, M., Richardson, K. M., Wolfe, R. M., Hairston, K. G., Cleveland, M. L., Kelly, C. T., Lippert, J. D., Mastandrea, N., &amp; Pruitt, Z. (2023). Using Kotter's change management framework to redesign departmental GME recruitment. <em>Journal of Graduate Medical Education, 15</em>(1), 98–104. <a href="https://doi.org/10.4300/JGME-D-22-00191.1">https://doi.org/10.4300/JGME-D-22-00191.1</a></li>
+      <li>Morin, E. (1990). <em>Introduction à la pensée complexe</em>. ESF.</li>
+      <li>Nguyen, M., Ferm, L.-E. C., &amp; Ngo, L. V. (2026). AI is taking my job! Task programmability and employee job thriving in the age of AI. <em>Journal of Business Research, 210</em>, 116119. <a href="https://doi.org/10.1016/j.jbusres.2026.116119">https://doi.org/10.1016/j.jbusres.2026.116119</a></li>
+      <li>Raisch, S., &amp; Krakowski, S. (2021). Artificial intelligence and management: The automation–augmentation paradox. <em>Academy of Management Review, 46</em>(1), 192–210. <a href="https://doi.org/10.5465/amr.2018.0072">https://doi.org/10.5465/amr.2018.0072</a></li>
+      <li>Saleh, P. F. (2026). When digital transformation hurts performance in public organizations: The roles of change fatigue and digital meaningfulness. <em>SAGE Open, 16</em>(4). <a href="https://doi.org/10.1177/21582440261506026">https://doi.org/10.1177/21582440261506026</a></li>
+      <li>Shirvani, A., Valikhani Dehaghani, M., &amp; Mossavi, S. H. (2013). Change management in public sector: A case study of gas distribution firm. <em>Management Science Letters, 3</em>(6), 1751–1756. <a href="https://doi.org/10.5267/j.msl.2013.05.007">https://doi.org/10.5267/j.msl.2013.05.007</a></li>
+      <li>Trifan, V. A., Kriviņš, A., &amp; Sinaci, M. (2025). Organizational change in the age of AI: Assessing Eastern European professionals' attitudes and readiness. <em>Journal of East European Management Studies, 30</em>(4). <a href="https://doi.org/10.31083/JEEMS42794">https://doi.org/10.31083/JEEMS42794</a></li>
+      <li>Yu, M., Zhou, M., Yu, R., Fan, X., Geng, R., Ji, J., Cai, S., Jiang, L., &amp; Jiang, L. (2026). Change fatigue and attitudes toward AI in county-level nurses: The mediating role of AI literacy. <em>Journal of Nursing Management, 2026</em>(1). <a href="https://doi.org/10.1155/jonm/4386800">https://doi.org/10.1155/jonm/4386800</a></li>
+    </ol>
+  </section>
+
+</main>
+
+<footer id="connect">
+  <div class="wrap">
+    <h2>Let's keep talking</h2>
+    <p>At Bowling Green State University, we shape what we teach around what industry needs. If you'd like to tell me what skills your new hires need for working with AI, I'd love to hear from you.</p>
+    <!-- SURVEY: add the feedback survey link here once it exists, e.g. <li><a href="https://forms.office.com/...">Session feedback survey</a></li> -->
+    <ul class="contact">
+      <li><a href="mailto:earef@bgsu.edu">earef@bgsu.edu</a></li>
+      <li><a href="https://eoaref.github.io/ai-portfolio/">Full AI portfolio</a></li>
+      <li><a href="https://scholar.google.com/citations?hl=en&amp;user=EgHXdvQAAAAJ">Google Scholar</a></li>
+      <li><a href="https://www.researchgate.net/profile/Enas-Aref">ResearchGate</a></li>
+      <li><a href="https://www.linkedin.com/in/enasaref/">LinkedIn</a></li>
+      <li><a href="https://enasaref.substack.com/">Substack</a></li>
+    </ul>
+    <p class="fine">Privacy: this page counts visits and downloads with <a href="https://www.goatcounter.com/">GoatCounter</a>, which uses no cookies and collects no personal information.</p>
+    <p class="fine" style="border-top:0;padding-top:0">AI disclosure: I planned and structured this page; Claude (Anthropic) helped organize the content and write the code, and I reviewed every section. All frameworks and examples are my own work. © 2026 Enas Aref. Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</p>
+  </div>
+</footer>
+
+<!-- GoatCounter: replace YOUR-CODE with the code you choose at goatcounter.com (e.g. https://eoaref.goatcounter.com/count). -->
+<script data-goatcounter="https://YOUR-CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
